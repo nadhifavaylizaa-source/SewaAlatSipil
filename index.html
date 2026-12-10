@@ -1,0 +1,1644 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SewaAlat Sipil - Penyedia Sewa Alat Berat & Peralatan Konstruksi</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Space Grotesk -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        display: ['"Space Grotesk"', 'sans-serif'],
+                    },
+                    colors: {
+                        k3yellow: {
+                            400: '#FACC15',
+                            500: '#EAB308',
+                            600: '#CA8A04',
+                        },
+                        k3black: {
+                            800: '#1F2937',
+                            900: '#111827',
+                            950: '#090D16',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Pola Garis K3 Industri untuk aksen */
+        .hazard-stripe {
+            background: repeating-linear-gradient(
+                -45deg,
+                #FACC15,
+                #FACC15 12px,
+                #111827 12px,
+                #111827 24px
+            );
+        }
+        .hazard-stripe-subtle {
+            background: repeating-linear-gradient(
+                -45deg,
+                rgba(250, 204, 21, 0.15),
+                rgba(250, 204, 21, 0.15) 10px,
+                rgba(17, 24, 39, 0.05) 10px,
+                rgba(17, 24, 39, 0.05) 20px
+            );
+        }
+        /* Transisi halaman mulus */
+        .page-section {
+            animation: fadeIn 0.3s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* Animasi denyut tombol WhatsApp */
+        @keyframes pulse-green {
+            0% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7); }
+            70% { box-shadow: 0 0 0 14px rgba(34, 197, 94, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
+        }
+        .wa-pulse {
+            animation: pulse-green 2s infinite;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 font-sans antialiased flex flex-col min-h-screen selection:bg-k3yellow-400 selection:text-k3black-900">
+
+    <!-- Top Strip K3 & Info Akademik / Operasional -->
+    <div class="bg-k3black-950 text-slate-300 text-xs py-2 border-b border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-2">
+            <div class="flex items-center gap-4">
+                <span class="inline-flex items-center gap-1.5 text-k3yellow-400 font-semibold">
+                    <i class="fa-solid fa-helmet-safety"></i> Standar K3 Konstruksi & Alat Terkalibrasi
+                </span>
+                <span class="hidden md:inline text-slate-500">|</span>
+                <span class="hidden md:inline-flex items-center gap-1.5">
+                    <i class="fa-regular fa-clock text-k3yellow-400"></i> Senin - Sabtu: 07.00 - 17.00 WITA
+                </span>
+            </div>
+            <div class="flex items-center gap-3 text-slate-300">
+                <span class="bg-slate-800/80 px-2.5 py-0.5 rounded-full border border-slate-700 text-[11px]">
+                    <i class="fa-solid fa-user-graduate text-k3yellow-400 mr-1"></i> Nadhifa Vayliza Bilqis Purba (NIM: 2511102443188 - Teknik Sipil R1)
+                </span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header / Navbar Utama -->
+    <header class="sticky top-0 z-40 bg-k3black-900 text-white shadow-lg border-b-4 border-k3yellow-400">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo Brand -->
+                <a href="#home" onclick="navigateTo('home'); return false;" class="flex items-center gap-3 group">
+                    <div class="w-11 h-11 bg-k3yellow-400 text-k3black-900 rounded-xl flex items-center justify-center font-display font-extrabold text-xl shadow-md group-hover:scale-105 transition-transform">
+                        <i class="fa-solid fa-trowel-bricks"></i>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-1.5">
+                            <span class="font-display font-bold text-xl sm:text-2xl tracking-tight text-white">SewaAlat</span>
+                            <span class="font-display font-bold text-xl sm:text-2xl tracking-tight text-k3yellow-400">Sipil</span>
+                        </div>
+                        <p class="text-[11px] text-slate-400 tracking-wide uppercase font-medium -mt-1">Alat Berat & Peralatan Konstruksi</p>
+                    </div>
+                </a>
+
+                <!-- Navigasi Desktop -->
+                <nav class="hidden lg:flex items-center gap-1.5">
+                    <button onclick="navigateTo('home')" data-nav="home" class="nav-btn px-4 py-2.5 rounded-xl text-sm font-semibold transition-all bg-k3yellow-400 text-k3black-900">
+                        <i class="fa-solid fa-house mr-1.5"></i>Beranda
+                    </button>
+                    <button onclick="navigateTo('katalog')" data-nav="katalog" class="nav-btn px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-200 hover:bg-slate-800 hover:text-k3yellow-400 transition-all">
+                        <i class="fa-solid fa-tractor mr-1.5"></i>Katalog Alat
+                    </button>
+                    <button onclick="navigateTo('artikel')" data-nav="artikel" class="nav-btn px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-200 hover:bg-slate-800 hover:text-k3yellow-400 transition-all">
+                        <i class="fa-solid fa-newspaper mr-1.5"></i>Daftar Post & Tips
+                    </button>
+                    <button onclick="navigateTo('profil')" data-nav="profil" class="nav-btn px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-200 hover:bg-slate-800 hover:text-k3yellow-400 transition-all">
+                        <i class="fa-solid fa-id-card mr-1.5"></i>Profil Pemilik
+                    </button>
+                    <button onclick="navigateTo('kontak')" data-nav="kontak" class="nav-btn px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-200 hover:bg-slate-800 hover:text-k3yellow-400 transition-all">
+                        <i class="fa-solid fa-map-location-dot mr-1.5"></i>Kontak & Sewa
+                    </button>
+                </nav>
+
+                <!-- Tombol CTA Cepat & Hamburger Mobile -->
+                <div class="flex items-center gap-3">
+                    <button onclick="openWhatsAppOrder('Halo Admin SewaAlat Sipil, saya ingin menanyakan ketersediaan dan tarif sewa alat konstruksi.')" class="hidden sm:inline-flex items-center gap-2 bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-sm px-4 py-2.5 rounded-xl shadow-md transition-all">
+                        <i class="fa-brands fa-whatsapp text-lg"></i>
+                        <span>Pesan Cepat</span>
+                    </button>
+                    <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="lg:hidden p-2.5 rounded-xl bg-slate-800 text-k3yellow-400 hover:bg-slate-700 focus:outline-none" aria-label="Buka Menu">
+                        <i class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigasi Mobile Dropdown -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-k3black-900 border-t border-slate-800 px-4 pt-3 pb-5 space-y-1.5">
+            <button onclick="navigateTo('home'); toggleMobileMenu();" data-nav="home" class="nav-btn-mobile w-full text-left px-4 py-3 rounded-xl text-sm font-bold bg-k3yellow-400 text-k3black-900 flex items-center gap-3">
+                <i class="fa-solid fa-house w-5"></i> Beranda (Home)
+            </button>
+            <button onclick="navigateTo('katalog'); toggleMobileMenu();" data-nav="katalog" class="nav-btn-mobile w-full text-left px-4 py-3 rounded-xl text-sm font-semibold text-slate-200 hover:bg-slate-800 flex items-center gap-3">
+                <i class="fa-solid fa-tractor w-5 text-k3yellow-400"></i> Katalog Alat & Tarif
+            </button>
+            <button onclick="navigateTo('artikel'); toggleMobileMenu();" data-nav="artikel" class="nav-btn-mobile w-full text-left px-4 py-3 rounded-xl text-sm font-semibold text-slate-200 hover:bg-slate-800 flex items-center gap-3">
+                <i class="fa-solid fa-newspaper w-5 text-k3yellow-400"></i> Daftar Post, Kategori & Tag
+            </button>
+            <button onclick="navigateTo('profil'); toggleMobileMenu();" data-nav="profil" class="nav-btn-mobile w-full text-left px-4 py-3 rounded-xl text-sm font-semibold text-slate-200 hover:bg-slate-800 flex items-center gap-3">
+                <i class="fa-solid fa-id-card w-5 text-k3yellow-400"></i> Profil (Nadhifa V.B. Purba)
+            </button>
+            <button onclick="navigateTo('kontak'); toggleMobileMenu();" data-nav="kontak" class="nav-btn-mobile w-full text-left px-4 py-3 rounded-xl text-sm font-semibold text-slate-200 hover:bg-slate-800 flex items-center gap-3">
+                <i class="fa-solid fa-map-location-dot w-5 text-k3yellow-400"></i> Kontak, Syarat & Lokasi Gudang
+            </button>
+        </div>
+    </header>
+
+    <!-- KONTEN UTAMA DINAMIS -->
+    <main class="flex-grow">
+
+        <!-- =========================================================
+             HALAMAN 1: HOME (BERANDA)
+        ========================================================== -->
+        <section id="page-home" class="page-section">
+            <!-- Hero Section -->
+            <div class="relative bg-k3black-900 text-white overflow-hidden">
+                <!-- Background Image dengan Overlay Gelap -->
+                <div class="absolute inset-0 z-0">
+                    <img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=1920&q=80" 
+                         alt="Proyek Konstruksi Alat Berat" 
+                         onerror="this.style.display='none'"
+                         class="w-full h-full object-cover opacity-30">
+                    <div class="absolute inset-0 bg-gradient-to-r from-k3black-950 via-k3black-900/90 to-k3black-900/60"></div>
+                </div>
+
+                <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24">
+                    <div class="grid lg:grid-cols-12 gap-10 items-center">
+                        <div class="lg:col-span-7 space-y-6">
+                            <div class="inline-flex items-center gap-2 bg-k3yellow-400/15 border border-k3yellow-400/40 text-k3yellow-400 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold tracking-wide">
+                                <span class="w-2 h-2 rounded-full bg-k3yellow-400 animate-ping"></span>
+                                SOLUSI PERALATAN PROYEK TEKNIK SIPIL
+                            </div>
+                            <h1 class="font-display text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight">
+                                Sewa Alat Berat & Peralatan Konstruksi <span class="text-k3yellow-400">Cepat & Terawat</span>
+                            </h1>
+                            <p class="text-slate-300 text-base sm:text-lg max-w-2xl leading-relaxed">
+                                Mitra terpercaya bagi kontraktor lokal, mandor, dan pelaksana proyek sipil. Tersedia unit Excavator Mini, Molen Beton, Stamper Kodok, hingga Total Station dengan tarif transparan harian maupun bulanan.
+                            </p>
+                            <div class="flex flex-wrap gap-4 pt-2">
+                                <button onclick="navigateTo('katalog')" class="bg-k3yellow-400 hover:bg-k3yellow-500 text-k3black-900 font-extrabold px-6 py-4 rounded-xl shadow-lg shadow-k3yellow-400/20 transition-all flex items-center gap-2.5 text-sm sm:text-base">
+                                    <i class="fa-solid fa-list-check"></i>
+                                    <span>Lihat Katalog & Tarif Sewa</span>
+                                </button>
+                                <button onclick="openWhatsAppOrder('Halo SewaAlat Sipil, saya ingin konsultasi pemesanan alat proyek.')" class="bg-emerald-500 hover:bg-emerald-600 text-white font-bold px-6 py-4 rounded-xl shadow-lg transition-all flex items-center gap-2.5 text-sm sm:text-base">
+                                    <i class="fa-brands fa-whatsapp text-xl"></i>
+                                    <span>Sewa via WhatsApp</span>
+                                </button>
+                            </div>
+                            <!-- Quick Stats -->
+                            <div class="grid grid-cols-3 gap-4 pt-6 border-t border-slate-800 max-w-lg">
+                                <div>
+                                    <p class="font-display text-2xl sm:text-3xl font-bold text-k3yellow-400">100%</p>
+                                    <p class="text-xs text-slate-400">Unit Siap Kerja & Terawat</p>
+                                </div>
+                                <div>
+                                    <p class="font-display text-2xl sm:text-3xl font-bold text-white">&lt; 2 Jam</p>
+                                    <p class="text-xs text-slate-400">Respons Pengiriman</p>
+                                </div>
+                                <div>
+                                    <p class="font-display text-2xl sm:text-3xl font-bold text-k3yellow-400">Harian/Bln</p>
+                                    <p class="text-xs text-slate-400">Tarif Fleksibel & Jelas</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Card Highlight K3 & Info Singkat -->
+                        <div class="lg:col-span-5">
+                            <div class="bg-k3black-800/90 backdrop-blur-md border-2 border-slate-700 rounded-2xl p-6 shadow-2xl">
+                                <div class="h-2.5 w-full hazard-stripe rounded-full mb-5"></div>
+                                <div class="flex items-center justify-between mb-4">
+                                    <span class="text-xs font-bold uppercase tracking-wider text-k3yellow-400">Cek Ketersediaan Instan</span>
+                                    <span class="bg-emerald-500/20 text-emerald-400 text-xs font-bold px-2.5 py-1 rounded-full">● Pool Buka Hari Ini</span>
+                                </div>
+                                <h3 class="font-display text-xl font-bold text-white mb-4">Unit Paling Dicari Minggu Ini</h3>
+                                <div class="space-y-3 mb-6">
+                                    <div class="flex items-center justify-between bg-k3black-900 p-3.5 rounded-xl border border-slate-700/80">
+                                        <div class="flex items-center gap-3">
+                                            <div class="w-10 h-10 rounded-lg bg-k3yellow-400/20 text-k3yellow-400 flex items-center justify-center font-bold">
+                                                <i class="fa-solid fa-snowplow"></i>
+                                            </div>
+                                            <div>
+                                                <p class="font-bold text-sm text-white">Excavator Mini PC30</p>
+                                                <p class="text-xs text-slate-400">Galian drainase & pondasi</p>
+                                            </div>
+                                        </div>
+                                        <span class="text-k3yellow-400 font-bold text-sm">Rp 1,8 Jt<span class="text-[11px] text-slate-400 font-normal">/hari</span></span>
+                                    </div>
+                                    <div class="flex items-center justify-between bg-k3black-900 p-3.5 rounded-xl border border-slate-700/80">
+                                        <div class="flex items-center gap-3">
+                                            <div class="w-10 h-10 rounded-lg bg-k3yellow-400/20 text-k3yellow-400 flex items-center justify-center font-bold">
+                                                <i class="fa-solid fa-dharmachakra"></i>
+                                            </div>
+                                            <div>
+                                                <p class="font-bold text-sm text-white">Molen Beton 350L - 500L</p>
+                                                <p class="text-xs text-slate-400">Aduk cor sloof, kolom & dak</p>
+                                            </div>
+                                        </div>
+                                        <span class="text-k3yellow-400 font-bold text-sm">Rp 250 Rb<span class="text-[11px] text-slate-400 font-normal">/hari</span></span>
+                                    </div>
+                                    <div class="flex items-center justify-between bg-k3black-900 p-3.5 rounded-xl border border-slate-700/80">
+                                        <div class="flex items-center gap-3">
+                                            <div class="w-10 h-10 rounded-lg bg-k3yellow-400/20 text-k3yellow-400 flex items-center justify-center font-bold">
+                                                <i class="fa-solid fa-compass-drafting"></i>
+                                            </div>
+                                            <div>
+                                                <p class="font-bold text-sm text-white">Total Station Digital</p>
+                                                <p class="text-xs text-slate-400">Ukur topografi & elevasi</p>
+                                            </div>
+                                        </div>
+                                        <span class="text-k3yellow-400 font-bold text-sm">Rp 350 Rb<span class="text-[11px] text-slate-400 font-normal">/hari</span></span>
+                                    </div>
+                                </div>
+                                <button onclick="navigateTo('kontak')" class="w-full py-3 rounded-xl bg-slate-700 hover:bg-slate-600 text-white font-semibold text-sm transition-colors flex items-center justify-center gap-2">
+                                    <i class="fa-solid fa-calculator text-k3yellow-400"></i>
+                                    <span>Hitung Estimasi Biaya Sewa Proyek</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Keunggulan Jasa -->
+            <div class="py-16 bg-white border-b border-slate-200">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="text-center max-w-2xl mx-auto mb-12">
+                        <span class="text-xs font-extrabold uppercase tracking-widest text-k3yellow-600 bg-k3yellow-400/20 px-3 py-1 rounded-full">Mengapa Memilih Kami</span>
+                        <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-k3black-900 mt-3">Keunggulan SewaAlat Sipil untuk Proyek Anda</h2>
+                        <p class="text-slate-600 text-sm sm:text-base mt-2">Dirancang khusus memahami ritme kerja lapangan agar progres konstruksi Anda tidak terhambat.</p>
+                    </div>
+
+                    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                        <div class="bg-slate-50 border border-slate-200 p-6 rounded-2xl hover:border-k3yellow-400 hover:shadow-lg transition-all">
+                            <div class="w-12 h-12 rounded-xl bg-k3black-900 text-k3yellow-400 flex items-center justify-center text-xl mb-4">
+                                <i class="fa-solid fa-screwdriver-wrench"></i>
+                            </div>
+                            <h3 class="font-bold text-lg text-k3black-900 mb-2">Alat Terawat & Prima</h3>
+                            <p class="text-sm text-slate-600 leading-relaxed">Setiap unit melewati inspeksi mesin, oli, dan kalibrasi berkala sebelum dikirim ke lokasi proyek.</p>
+                        </div>
+
+                        <div class="bg-slate-50 border border-slate-200 p-6 rounded-2xl hover:border-k3yellow-400 hover:shadow-lg transition-all">
+                            <div class="w-12 h-12 rounded-xl bg-k3black-900 text-k3yellow-400 flex items-center justify-center text-xl mb-4">
+                                <i class="fa-solid fa-truck-fast"></i>
+                            </div>
+                            <h3 class="font-bold text-lg text-k3black-900 mb-2">Pengiriman Cepat</h3>
+                            <p class="text-sm text-slate-600 leading-relaxed">Armada towing dan pick-up siap mengantar peralatan langsung ke titik koordinat proyek Anda tepat waktu.</p>
+                        </div>
+
+                        <div class="bg-slate-50 border border-slate-200 p-6 rounded-2xl hover:border-k3yellow-400 hover:shadow-lg transition-all">
+                            <div class="w-12 h-12 rounded-xl bg-k3black-900 text-k3yellow-400 flex items-center justify-center text-xl mb-4">
+                                <i class="fa-solid fa-tags"></i>
+                            </div>
+                            <h3 class="font-bold text-lg text-k3black-900 mb-2">Tarif Transparan</h3>
+                            <p class="text-sm text-slate-600 leading-relaxed">Daftar harga sewa harian dan bulanan tercantum jelas tanpa biaya tersembunyi untuk memudahkan RAB proyek.</p>
+                        </div>
+
+                        <div class="bg-slate-50 border border-slate-200 p-6 rounded-2xl hover:border-k3yellow-400 hover:shadow-lg transition-all">
+                            <div class="w-12 h-12 rounded-xl bg-k3black-900 text-k3yellow-400 flex items-center justify-center text-xl mb-4">
+                                <i class="fa-solid fa-helmet-safety"></i>
+                            </div>
+                            <h3 class="font-bold text-lg text-k3black-900 mb-2">Dukungan Teknis Sipil</h3>
+                            <p class="text-sm text-slate-600 leading-relaxed">Konsultasi pemilihan kapasitas alat yang sesuai volume pekerjaan lapangan agar efisiensi biaya tercapai.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3 Alat Terfavorit -->
+            <div class="py-16 bg-slate-50">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-4">
+                        <div>
+                            <span class="text-xs font-extrabold uppercase tracking-widest text-k3black-900 bg-k3yellow-400 px-3 py-1 rounded-full">Katalog Favorit</span>
+                            <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-k3black-900 mt-3">3 Alat Paling Sering Disewa</h2>
+                        </div>
+                        <button onclick="navigateTo('katalog')" class="inline-flex items-center gap-2 text-sm font-bold text-k3black-900 hover:text-k3yellow-600 transition-colors">
+                            <span>Lihat Semua Daftar Alat</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+
+                    <!-- Grid 3 Alat Favorit (Di-render via JS) -->
+                    <div id="home-featured-tools" class="grid md:grid-cols-3 gap-8"></div>
+                </div>
+            </div>
+
+            <!-- Preview Artikel / Daftar Post Terbaru -->
+            <div class="py-16 bg-white border-t border-slate-200">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-4">
+                        <div>
+                            <span class="text-xs font-extrabold uppercase tracking-widest text-k3yellow-600 bg-k3yellow-400/20 px-3 py-1 rounded-full">Wawasan Teknik Sipil</span>
+                            <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-k3black-900 mt-3">Artikel & Panduan Alat Proyek Terbaru</h2>
+                        </div>
+                        <button onclick="navigateTo('artikel')" class="inline-flex items-center gap-2 text-sm font-bold text-k3black-900 hover:text-k3yellow-600 transition-colors">
+                            <span>Buka Semua Post, Kategori & Tag</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+
+                    <!-- Grid 3 Artikel Terbaru (Di-render via JS) -->
+                    <div id="home-latest-posts" class="grid md:grid-cols-3 gap-8"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             HALAMAN 2: KATALOG ALAT
+        ========================================================== -->
+        <section id="page-katalog" class="page-section hidden py-12">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <!-- Header Katalog -->
+                <div class="bg-k3black-900 text-white rounded-3xl p-8 sm:p-10 mb-10 relative overflow-hidden">
+                    <div class="h-2 w-full hazard-stripe absolute top-0 left-0"></div>
+                    <div class="max-w-3xl">
+                        <span class="text-xs font-bold uppercase tracking-wider text-k3yellow-400">Daftar Unit & Tarif Sewa</span>
+                        <h1 class="font-display text-3xl sm:text-4xl font-extrabold mt-2">Katalog Alat Berat & Peralatan Konstruksi</h1>
+                        <p class="text-slate-300 text-sm sm:text-base mt-3">
+                            Pilih peralatan konstruksi sesuai kebutuhan proyek lapangan Anda. Klik tombol <strong>"Sewa via WhatsApp"</strong> pada setiap kartu unit untuk langsung terhubung dengan admin pemesanan.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Bar Filter Kategori & Pencarian -->
+                <div class="bg-white p-4 sm:p-5 rounded-2xl shadow-sm border border-slate-200 mb-8 flex flex-col lg:flex-row justify-between items-stretch lg:items-center gap-4">
+                    <div id="tool-category-filters" class="flex flex-wrap gap-2">
+                        <button onclick="filterTools('Semua')" data-tool-cat="Semua" class="tool-cat-btn px-4 py-2 rounded-xl text-sm font-bold bg-k3black-900 text-k3yellow-400 transition-all">Semua Unit</button>
+                        <button onclick="filterTools('Alat Berat & Galian')" data-tool-cat="Alat Berat & Galian" class="tool-cat-btn px-4 py-2 rounded-xl text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all">Alat Berat & Galian</button>
+                        <button onclick="filterTools('Alat Pengecoran & Pemadatan')" data-tool-cat="Alat Pengecoran & Pemadatan" class="tool-cat-btn px-4 py-2 rounded-xl text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all">Pengecoran & Pemadatan</button>
+                        <button onclick="filterTools('Alat Ukur & Survey')" data-tool-cat="Alat Ukur & Survey" class="tool-cat-btn px-4 py-2 rounded-xl text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all">Alat Ukur & Survey</button>
+                    </div>
+                    <div class="relative w-full lg:w-72">
+                        <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+                        <input type="text" id="tool-search-input" onkeyup="searchTools()" placeholder="Cari excavator, molen, stamper..." class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-k3yellow-500 focus:ring-2 focus:ring-k3yellow-400/30">
+                    </div>
+                </div>
+
+                <!-- Grid Daftar Alat -->
+                <div id="katalog-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-8"></div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             HALAMAN 3: ARTIKEL / DAFTAR POST, CATEGORY & TAG
+        ========================================================== -->
+        <section id="page-artikel" class="page-section hidden py-12">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <!-- Header Blog / Post -->
+                <div class="bg-k3black-900 text-white rounded-3xl p-8 sm:p-10 mb-10 relative overflow-hidden">
+                    <div class="h-2 w-full hazard-stripe absolute top-0 left-0"></div>
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+                        <div class="max-w-2xl">
+                            <span class="text-xs font-bold uppercase tracking-wider text-k3yellow-400">Publikasi Teknik Sipil & Konstruksi</span>
+                            <h1 class="font-display text-3xl sm:text-4xl font-extrabold mt-2">Daftar Post & Panduan Lapangan</h1>
+                            <p class="text-slate-300 text-sm sm:text-base mt-3">
+                                Kumpulan artikel teknis seputar pengoperasian alat berat, perhitungan kebutuhan pengecoran, pemadatan tanah, dan standar keselamatan kerja (K3).
+                            </p>
+                        </div>
+                        <div class="bg-k3black-800 border border-slate-700 px-5 py-4 rounded-2xl shrink-0">
+                            <p class="text-xs text-slate-400">Penulis / Kontributor:</p>
+                            <p class="font-bold text-white text-sm mt-0.5">Nadhifa Vayliza Bilqis Purba</p>
+                            <p class="text-xs text-k3yellow-400">NIM: 2511102443188 • Teknik Sipil</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Status Filter Aktif (Jika memfilter Category atau Tag) -->
+                <div id="active-post-filter-bar" class="hidden mb-6 bg-k3yellow-400/20 border border-k3yellow-500/40 px-5 py-3.5 rounded-2xl flex flex-wrap items-center justify-between gap-3">
+                    <div class="flex items-center gap-2 text-sm font-semibold text-k3black-900">
+                        <i class="fa-solid fa-filter text-k3yellow-600"></i>
+                        <span id="active-post-filter-text">Menampilkan filter...</span>
+                    </div>
+                    <button onclick="resetPostFilters()" class="text-xs font-bold bg-k3black-900 text-white px-3.5 py-1.5 rounded-lg hover:bg-slate-800 transition-colors">
+                        <i class="fa-solid fa-xmark mr-1"></i> Reset Filter
+                    </button>
+                </div>
+
+                <!-- Layout 2 Kolom: Daftar Post (Kiri) + Sidebar Category & Tag (Kanan) -->
+                <div class="grid lg:grid-cols-12 gap-8 items-start">
+                    <!-- Kolom Daftar Post (8 Kolom) -->
+                    <div class="lg:col-span-8 space-y-6" id="posts-list-container">
+                        <!-- Di-render secara dinamis oleh JS -->
+                    </div>
+
+                    <!-- Sidebar WordPress-Style: Pencarian, Profil Singkat, Categories & Tags (4 Kolom) -->
+                    <aside class="lg:col-span-4 space-y-6">
+                        <!-- Widget Pencarian Post -->
+                        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+                            <h3 class="font-display font-bold text-lg text-k3black-900 mb-3 flex items-center gap-2">
+                                <span class="w-1.5 h-5 bg-k3yellow-400 rounded-full"></span> Cari Artikel
+                            </h3>
+                            <div class="relative">
+                                <input type="text" id="post-search-input" onkeyup="searchPosts()" placeholder="Ketik kata kunci post..." class="w-full pl-4 pr-10 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-k3yellow-500">
+                                <i class="fa-solid fa-magnifying-glass absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400"></i>
+                            </div>
+                        </div>
+
+                        <!-- Widget Categories (Kategori) -->
+                        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+                            <h3 class="font-display font-bold text-lg text-k3black-900 mb-4 flex items-center gap-2">
+                                <span class="w-1.5 h-5 bg-k3yellow-400 rounded-full"></span> Kategori (Categories)
+                            </h3>
+                            <ul id="post-categories-widget" class="space-y-2">
+                                <!-- Di-render via JS -->
+                            </ul>
+                        </div>
+
+                        <!-- Widget Tags (Label / Tag Populer) -->
+                        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+                            <h3 class="font-display font-bold text-lg text-k3black-900 mb-4 flex items-center gap-2">
+                                <span class="w-1.5 h-5 bg-k3yellow-400 rounded-full"></span> Tag Populer (Tags)
+                            </h3>
+                            <div id="post-tags-widget" class="flex flex-wrap gap-2">
+                                <!-- Di-render via JS -->
+                            </div>
+                        </div>
+
+                        <!-- Widget Mini Author / Profil -->
+                        <div class="bg-k3black-900 text-white p-6 rounded-2xl shadow-md border-b-4 border-k3yellow-400">
+                            <div class="flex items-center gap-3.5 mb-3">
+                                <div class="w-12 h-12 rounded-xl bg-k3yellow-400 text-k3black-900 font-display font-extrabold text-lg flex items-center justify-center shrink-0">
+                                    NV
+                                </div>
+                                <div>
+                                    <span class="text-[11px] uppercase tracking-wider text-k3yellow-400 font-bold">Profil Penulis</span>
+                                    <h4 class="font-bold text-base leading-snug">Nadhifa Vayliza Bilqis Purba</h4>
+                                </div>
+                            </div>
+                            <p class="text-xs text-slate-300 leading-relaxed mb-4">
+                                Mahasiswi S1 Teknik Sipil (NIM: 2511102443188). Mengembangkan sistem informasi penyewaan peralatan konstruksi <strong>SewaAlat Sipil</strong> untuk efisiensi manajemen alat proyek.
+                            </p>
+                            <button onclick="navigateTo('profil')" class="w-full py-2.5 rounded-xl bg-k3yellow-400 hover:bg-k3yellow-500 text-k3black-900 font-bold text-xs transition-colors">
+                                Lihat Profil Lengkap
+                            </button>
+                        </div>
+                    </aside>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             HALAMAN 4: PROFIL PEMILIK / MAHASISWA
+        ========================================================== -->
+        <section id="page-profil" class="page-section hidden py-12">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+                <!-- Kartu Utama Profil -->
+                <div class="bg-white rounded-3xl shadow-md border border-slate-200 overflow-hidden">
+                    <!-- Banner Atas -->
+                    <div class="h-36 sm:h-44 bg-k3black-900 relative">
+                        <div class="h-2.5 w-full hazard-stripe"></div>
+                        <div class="absolute inset-0 opacity-20 hazard-stripe-subtle"></div>
+                    </div>
+
+                    <div class="px-6 sm:px-10 pb-10">
+                        <!-- Avatar & Identitas Utama -->
+                        <div class="relative flex flex-col sm:flex-row sm:items-end justify-between -mt-16 sm:-mt-20 mb-8 gap-4">
+                            <div class="flex flex-col sm:flex-row sm:items-end gap-5">
+                                <div class="w-28 h-28 sm:w-32 sm:h-32 rounded-3xl bg-k3yellow-400 border-4 border-white shadow-xl flex flex-col items-center justify-center text-k3black-900">
+                                    <i class="fa-solid fa-user-helmet-safety text-4xl sm:text-5xl mb-1"></i>
+                                    <span class="text-[10px] font-extrabold uppercase tracking-wider">Teknik Sipil</span>
+                                </div>
+                                <div class="pb-1">
+                                    <span class="inline-block bg-k3black-900 text-k3yellow-400 text-xs font-bold px-3 py-1 rounded-full mb-2">
+                                        Founder & Pengembang SewaAlat Sipil
+                                    </span>
+                                    <h1 class="font-display text-2xl sm:text-3xl font-extrabold text-k3black-900">
+                                        Nadhifa Vayliza Bilqis Purba
+                                    </h1>
+                                    <p class="text-slate-600 font-medium text-sm sm:text-base">
+                                        Mahasiswi S1 Teknik Sipil • Kelas R1
+                                    </p>
+                                </div>
+                            </div>
+                            <button onclick="openWhatsAppOrder('Halo Nadhifa, saya tertarik berdiskusi mengenai layanan SewaAlat Sipil.')" class="self-start sm:self-end bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-sm px-5 py-3 rounded-xl shadow transition-all flex items-center gap-2">
+                                <i class="fa-brands fa-whatsapp text-lg"></i>
+                                <span>Hubungi Langsung</span>
+                            </button>
+                        </div>
+
+                        <!-- Grid Data Akademik & Informasi Usaha -->
+                        <div class="grid md:grid-cols-3 gap-5 mb-8">
+                            <div class="bg-slate-50 border border-slate-200 p-5 rounded-2xl">
+                                <p class="text-xs font-bold text-slate-400 uppercase tracking-wider">Nama Lengkap</p>
+                                <p class="font-bold text-k3black-900 text-base mt-1">Nadhifa Vayliza Bilqis Purba</p>
+                            </div>
+                            <div class="bg-slate-50 border border-slate-200 p-5 rounded-2xl">
+                                <p class="text-xs font-bold text-slate-400 uppercase tracking-wider">Nomor Induk Mahasiswa (NIM)</p>
+                                <p class="font-display font-extrabold text-k3black-900 text-lg mt-1 tracking-wide">2511102443188</p>
+                            </div>
+                            <div class="bg-slate-50 border border-slate-200 p-5 rounded-2xl">
+                                <p class="text-xs font-bold text-slate-400 uppercase tracking-wider">Program Studi / Kelas</p>
+                                <p class="font-bold text-k3black-900 text-base mt-1">S1 Teknik Sipil / R1</p>
+                            </div>
+                        </div>
+
+                        <!-- Deskripsi Latar Belakang & Blueprint -->
+                        <div class="grid md:grid-cols-12 gap-8 items-start border-t border-slate-200 pt-8">
+                            <div class="md:col-span-7 space-y-4">
+                                <h2 class="font-display text-xl font-bold text-k3black-900 flex items-center gap-2">
+                                    <i class="fa-solid fa-building-shield text-k3yellow-500"></i>
+                                    Tentang Profil & Latar Belakang Website
+                                </h2>
+                                <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+                                    Website <strong>SewaAlat Sipil - Penyedia Sewa Alat Berat & Peralatan Konstruksi</strong> dirancang oleh <strong>Nadhifa Vayliza Bilqis Purba (NIM: 2511102443188)</strong> sebagai wujud integrasi ilmu ketekniksipilan dengan sistem informasi digital praktis untuk sektor konstruksi.
+                                </p>
+                                <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+                                    Dalam pelaksanaan proyek konstruksi di lapangan, kontraktor lokal dan mandor sering menghadapi kendala keterlambatan akibat sulitnya mengecek ketersediaan alat berat ringan maupun peralatan ukur secara cepat. Platform ini hadir dengan katalog visual yang ringkas, transparansi tarif harian/bulanan, serta integrasi pemesanan langsung melalui WhatsApp.
+                                </p>
+                            </div>
+
+                            <div class="md:col-span-5 bg-k3black-900 text-white p-6 rounded-2xl space-y-4">
+                                <h3 class="font-display font-bold text-lg text-k3yellow-400">Fokus Layanan & Kompetensi</h3>
+                                <ul class="space-y-3 text-sm text-slate-300">
+                                    <li class="flex items-start gap-2.5">
+                                        <i class="fa-solid fa-circle-check text-k3yellow-400 mt-1"></i>
+                                        <span>Manajemen Peralatan Konstruksi & Alat Berat Proyek</span>
+                                    </li>
+                                    <li class="flex items-start gap-2.5">
+                                        <i class="fa-solid fa-circle-check text-k3yellow-400 mt-1"></i>
+                                        <span>Pengukuran Topografi & Pemetaan (Total Station / Theodolite)</span>
+                                    </li>
+                                    <li class="flex items-start gap-2.5">
+                                        <i class="fa-solid fa-circle-check text-k3yellow-400 mt-1"></i>
+                                        <span>Pengendalian Mutu Pengecoran & Pemadatan Tanah</span>
+                                    </li>
+                                    <li class="flex items-start gap-2.5">
+                                        <i class="fa-solid fa-circle-check text-k3yellow-400 mt-1"></i>
+                                        <span>Penerapan Standar Keselamatan & Kesehatan Kerja (K3)</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             HALAMAN 5: KONTAK & SEWA (LOKASI GUDANG, SYARAT & KALKULATOR)
+        ========================================================== -->
+        <section id="page-kontak" class="page-section hidden py-12">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <!-- Header Kontak -->
+                <div class="bg-k3black-900 text-white rounded-3xl p-8 sm:p-10 mb-10 relative overflow-hidden">
+                    <div class="h-2 w-full hazard-stripe absolute top-0 left-0"></div>
+                    <div class="max-w-3xl">
+                        <span class="text-xs font-bold uppercase tracking-wider text-k3yellow-400">Pemesanan & Lokasi Pool Alat</span>
+                        <h1 class="font-display text-3xl sm:text-4xl font-extrabold mt-2">Kontak, Syarat Sewa & Lokasi Gudang</h1>
+                        <p class="text-slate-300 text-sm sm:text-base mt-3">
+                            Hitung estimasi biaya sewa proyek Anda melalui formulir cepat di bawah ini atau kunjungi langsung pool/gudang unit peralatan kami.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="grid lg:grid-cols-12 gap-8">
+                    <!-- Form Simulasi & Pemesanan WhatsApp Cepat (7 Kolom) -->
+                    <div class="lg:col-span-7 bg-white p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-sm">
+                        <h2 class="font-display text-2xl font-extrabold text-k3black-900 mb-2">Form Pemesanan & Kalkulator Sewa</h2>
+                        <p class="text-sm text-slate-600 mb-6">Isi detail kebutuhan alat Anda untuk menghitung estimasi tarif dan mengirim format pesanan langsung ke WhatsApp.</p>
+
+                        <form id="rental-order-form" onsubmit="submitWhatsAppCalculator(event)" class="space-y-5">
+                            <div class="grid sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-xs font-bold uppercase text-slate-700 mb-1.5">Nama Penyewa / Mandor *</label>
+                                    <input type="text" id="order-name" required placeholder="Contoh: Bpk. Hendra (CV. Karya Maju)" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-k3yellow-500">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold uppercase text-slate-700 mb-1.5">Lokasi Proyek *</label>
+                                    <input type="text" id="order-location" required placeholder="Contoh: Proyek Perumahan Loa Janan" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-k3yellow-500">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-bold uppercase text-slate-700 mb-1.5">Pilih Unit Alat Konstruksi *</label>
+                                <select id="order-tool" onchange="calculateRentalEstimate()" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm font-medium focus:outline-none focus:border-k3yellow-500 bg-white">
+                                    <!-- Diisi otomatis via JS sesuai data katalog -->
+                                </select>
+                            </div>
+
+                            <div class="grid sm:grid-cols-3 gap-4">
+                                <div>
+                                    <label class="block text-xs font-bold uppercase text-slate-700 mb-1.5">Paket Sewa</label>
+                                    <select id="order-period-type" onchange="calculateRentalEstimate()" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm font-medium focus:outline-none focus:border-k3yellow-500 bg-white">
+                                        <option value="daily">Harian</option>
+                                        <option value="monthly">Bulanan (Lebih Hemat)</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold uppercase text-slate-700 mb-1.5">Durasi (Hari/Bulan)</label>
+                                    <input type="number" id="order-duration" min="1" max="60" value="3" oninput="calculateRentalEstimate()" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm font-bold focus:outline-none focus:border-k3yellow-500">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold uppercase text-slate-700 mb-1.5">Jumlah Unit</label>
+                                    <input type="number" id="order-qty" min="1" max="20" value="1" oninput="calculateRentalEstimate()" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm font-bold focus:outline-none focus:border-k3yellow-500">
+                                </div>
+                            </div>
+
+                            <!-- Box Estimasi Biaya -->
+                            <div class="bg-k3black-900 text-white p-5 rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                                <div>
+                                    <p class="text-xs text-slate-400 uppercase font-semibold">Estimasi Total Biaya Sewa</p>
+                                    <p id="estimate-total-price" class="font-display text-2xl sm:text-3xl font-extrabold text-k3yellow-400 mt-0.5">Rp 5.400.000</p>
+                                    <p id="estimate-breakdown" class="text-xs text-slate-400 mt-1">1 Unit × 3 Hari (Belum termasuk ongkir mobilisasi)</p>
+                                </div>
+                                <button type="submit" class="bg-emerald-500 hover:bg-emerald-600 text-white font-bold px-6 py-3.5 rounded-xl shadow-lg transition-all flex items-center justify-center gap-2 shrink-0">
+                                    <i class="fa-brands fa-whatsapp text-xl"></i>
+                                    <span>Kirim Pesanan WA</span>
+                                </button>
+                            </div>
+                        </form>
+
+                        <!-- Syarat & Ketentuan Sewa Singkat -->
+                        <div class="mt-8 pt-6 border-t border-slate-200">
+                            <h3 class="font-display font-bold text-lg text-k3black-900 mb-3 flex items-center gap-2">
+                                <i class="fa-solid fa-file-signature text-k3yellow-500"></i> Syarat Penyewaan Singkat
+                            </h3>
+                            <div class="grid sm:grid-cols-2 gap-3 text-xs sm:text-sm text-slate-600">
+                                <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200 flex items-start gap-2.5">
+                                    <span class="font-bold text-k3black-900">1.</span>
+                                    <span>Melampirkan foto KTP penanggung jawab lapangan / mandor & alamat jelas lokasi proyek.</span>
+                                </div>
+                                <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200 flex items-start gap-2.5">
+                                    <span class="font-bold text-k3black-900">2.</span>
+                                    <span>Pembayaran DP minimal 50% atau pelunasan di awal sebelum unit diberangkatkan dari pool.</span>
+                                </div>
+                                <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200 flex items-start gap-2.5">
+                                    <span class="font-bold text-k3black-900">3.</span>
+                                    <span>Biaya mobilisasi & demobilisasi (antar-jemput alat) disesuaikan dengan jarak lokasi proyek.</span>
+                                </div>
+                                <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200 flex items-start gap-2.5">
+                                    <span class="font-bold text-k3black-900">4.</span>
+                                    <span>BBM (Solar/Bensin) selama pemakaian di lokasi proyek ditanggung oleh pihak penyewa.</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Informasi Kontak Pool & Embed Google Maps (5 Kolom) -->
+                    <div class="lg:col-span-5 space-y-6">
+                        <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm space-y-5">
+                            <h3 class="font-display text-xl font-bold text-k3black-900">Informasi Pool & Gudang Alat</h3>
+                            
+                            <div class="space-y-4 text-sm">
+                                <div class="flex items-start gap-3.5">
+                                    <div class="w-10 h-10 rounded-xl bg-k3yellow-400/20 text-k3yellow-600 flex items-center justify-center shrink-0 mt-0.5">
+                                        <i class="fa-solid fa-location-dot text-lg"></i>
+                                    </div>
+                                    <div>
+                                        <p class="font-bold text-k3black-900">Alamat Gudang / Pool Utama</p>
+                                        <p class="text-slate-600 mt-0.5">Jl. Poros Industri & Konstruksi No. 88, Kec. Samarinda Utara, Kota Samarinda, Kalimantan Timur</p>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-start gap-3.5">
+                                    <div class="w-10 h-10 rounded-xl bg-emerald-500/15 text-emerald-600 flex items-center justify-center shrink-0 mt-0.5">
+                                        <i class="fa-brands fa-whatsapp text-xl"></i>
+                                    </div>
+                                    <div>
+                                        <p class="font-bold text-k3black-900">WhatsApp Fast Response (24/7 Booking)</p>
+                                        <p class="text-slate-600 mt-0.5">+62 812-5588-4318 (Admin SewaAlat Sipil)</p>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-start gap-3.5">
+                                    <div class="w-10 h-10 rounded-xl bg-slate-100 text-k3black-900 flex items-center justify-center shrink-0 mt-0.5">
+                                        <i class="fa-regular fa-clock text-lg"></i>
+                                    </div>
+                                    <div>
+                                        <p class="font-bold text-k3black-900">Jam Operasional Gudang</p>
+                                        <p class="text-slate-600 mt-0.5">Senin – Sabtu: 07.00 – 17.00 WITA<br><span class="text-xs text-slate-400">(Pengiriman darurat proyek dapat dijadwalkan)</span></p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Embed Peta Google Maps Sesuai Blueprint -->
+                        <div class="bg-white p-3 rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
+                            <div class="px-3 py-2 flex items-center justify-between">
+                                <span class="text-xs font-bold text-k3black-900"><i class="fa-solid fa-map-pin text-red-500 mr-1.5"></i>Peta Lokasi Gudang SewaAlat Sipil</span>
+                                <a href="https://maps.google.com/?q=Samarinda+Kalimantan+Timur" target="_blank" rel="noopener" class="text-xs font-semibold text-k3yellow-600 hover:underline">Buka di Maps</a>
+                            </div>
+                            <div class="w-full h-64 rounded-2xl overflow-hidden bg-slate-200">
+                                <iframe 
+                                    title="Lokasi Pool SewaAlat Sipil"
+                                    src="https://www.openstreetmap.org/export/embed.html?bbox=117.1100%2C-0.5200%2C117.1800%2C-0.4600&layer=mapnik&marker=-0.4917%2C117.1458" 
+                                    class="w-full h-full border-0" 
+                                    loading="lazy">
+                                </iframe>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- =========================================================
+         MODAL DETAIL SPESIFIKASI ALAT
+    ========================================================== -->
+    <div id="tool-detail-modal" class="fixed inset-0 z-50 hidden bg-k3black-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl border border-slate-200 animate-[fadeIn_0.2s_ease-out]">
+            <div class="relative h-56 sm:h-64 bg-k3black-900">
+                <img id="modal-tool-img" src="" alt="Detail Alat" class="w-full h-full object-cover">
+                <button onclick="closeToolModal()" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-k3black-900/80 text-white hover:bg-k3yellow-400 hover:text-k3black-900 flex items-center justify-center transition-colors">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+                <span id="modal-tool-cat" class="absolute bottom-4 left-4 bg-k3yellow-400 text-k3black-900 text-xs font-extrabold px-3 py-1 rounded-full shadow"></span>
+            </div>
+            <div class="p-6 sm:p-8">
+                <h3 id="modal-tool-name" class="font-display text-2xl font-extrabold text-k3black-900"></h3>
+                <p id="modal-tool-desc" class="text-slate-600 text-sm mt-2 leading-relaxed"></p>
+
+                <div class="mt-5 bg-slate-50 border border-slate-200 rounded-2xl p-4">
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3">Spesifikasi Teknis Lapangan</h4>
+                    <div id="modal-tool-specs" class="grid grid-cols-2 gap-3 text-sm"></div>
+                </div>
+
+                <div class="mt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-4 border-t border-slate-200">
+                    <div>
+                        <p class="text-xs text-slate-500">Tarif Sewa Unit</p>
+                        <p id="modal-tool-price" class="font-display text-xl font-extrabold text-k3black-900"></p>
+                    </div>
+                    <button id="modal-tool-wa-btn" class="bg-emerald-500 hover:bg-emerald-600 text-white font-bold px-6 py-3.5 rounded-xl shadow-lg transition-all flex items-center justify-center gap-2">
+                        <i class="fa-brands fa-whatsapp text-xl"></i>
+                        <span>Sewa Unit Ini via WhatsApp</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         MODAL BACA ARTIKEL / POST LENGKAP
+    ========================================================== -->
+    <div id="post-reader-modal" class="fixed inset-0 z-50 hidden bg-k3black-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-3xl w-full max-h-[90vh] flex flex-col overflow-hidden shadow-2xl border border-slate-200 animate-[fadeIn_0.2s_ease-out]">
+            <!-- Header Modal Post -->
+            <div class="px-6 py-4 bg-k3black-900 text-white flex items-center justify-between border-b-2 border-k3yellow-400 shrink-0">
+                <span id="reader-post-cat" class="text-xs font-bold uppercase tracking-wider text-k3yellow-400"></span>
+                <button onclick="closePostModal()" class="w-9 h-9 rounded-full bg-slate-800 text-white hover:bg-k3yellow-400 hover:text-k3black-900 flex items-center justify-center transition-colors">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <!-- Konten Scrollable -->
+            <div class="p-6 sm:p-8 overflow-y-auto space-y-5">
+                <h2 id="reader-post-title" class="font-display text-2xl sm:text-3xl font-extrabold text-k3black-900 leading-tight"></h2>
+                
+                <div class="flex flex-wrap items-center gap-4 text-xs text-slate-500 pb-4 border-b border-slate-200">
+                    <span class="font-semibold text-k3black-900"><i class="fa-solid fa-user-pen text-k3yellow-600 mr-1"></i> Nadhifa Vayliza Bilqis Purba (NIM: 2511102443188)</span>
+                    <span id="reader-post-date"><i class="fa-regular fa-calendar mr-1"></i></span>
+                    <span id="reader-post-readtime"><i class="fa-regular fa-clock mr-1"></i></span>
+                </div>
+
+                <img id="reader-post-img" src="" alt="Gambar Artikel" class="w-full h-56 sm:h-72 object-cover rounded-2xl bg-slate-100">
+
+                <div id="reader-post-content" class="prose max-w-none text-slate-700 text-sm sm:text-base leading-relaxed space-y-4"></div>
+
+                <!-- Tags Artikel -->
+                <div class="pt-4 border-t border-slate-200">
+                    <p class="text-xs font-bold uppercase text-slate-400 mb-2">Tags Artikel:</p>
+                    <div id="reader-post-tags" class="flex flex-wrap gap-2"></div>
+                </div>
+            </div>
+            <!-- Footer Modal Post -->
+            <div class="px-6 py-4 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3 shrink-0">
+                <span class="text-xs text-slate-600 font-medium">Butuh alat untuk proyek terkait artikel ini?</span>
+                <button onclick="closePostModal(); navigateTo('katalog');" class="bg-k3yellow-400 hover:bg-k3yellow-500 text-k3black-900 font-bold text-xs px-4 py-2.5 rounded-xl transition-colors">
+                    Lihat Katalog Alat & Tarif
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         TOMBOL WHATSAPP FLOATING (POJOK KANAN BAWAH SESUAI BLUEPRINT)
+    ========================================================== -->
+    <div class="fixed bottom-6 right-6 z-40 flex items-center gap-3 group">
+        <div class="hidden sm:block bg-k3black-900 text-white text-xs font-bold px-3.5 py-2 rounded-xl shadow-lg border border-slate-700 opacity-95 group-hover:scale-105 transition-transform">
+            Chat Pemesanan Cepat
+        </div>
+        <button onclick="openWhatsAppOrder('Halo SewaAlat Sipil, saya ingin menanyakan ketersediaan alat konstruksi.')" 
+                aria-label="Chat WhatsApp Pemesanan Cepat"
+                class="wa-pulse w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-emerald-500 hover:bg-emerald-600 text-white shadow-2xl flex items-center justify-center text-3xl transition-transform hover:scale-110">
+            <i class="fa-brands fa-whatsapp"></i>
+        </button>
+    </div>
+
+    <!-- =========================================================
+         TOAST NOTIFICATION (PENGGANTI ALERT)
+    ========================================================== -->
+    <div id="toast-notification" class="fixed bottom-24 right-6 z-50 hidden max-w-sm bg-k3black-900 text-white px-5 py-4 rounded-2xl shadow-2xl border-l-4 border-k3yellow-400 flex items-start gap-3">
+        <i class="fa-solid fa-circle-info text-k3yellow-400 text-lg mt-0.5"></i>
+        <div>
+            <p id="toast-title" class="font-bold text-sm text-white">Notifikasi</p>
+            <p id="toast-message" class="text-xs text-slate-300 mt-0.5"></p>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         FOOTER LENGKAP DENGAN IDENTITAS MAHASISWA & NAVIGASI
+    ========================================================== -->
+    <footer class="bg-k3black-950 text-slate-300 border-t-4 border-k3yellow-400 mt-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8 pb-10 border-b border-slate-800">
+                <!-- Kolom 1: Brand & Identitas -->
+                <div class="space-y-4">
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-9 h-9 bg-k3yellow-400 text-k3black-900 rounded-lg flex items-center justify-center font-bold">
+                            <i class="fa-solid fa-trowel-bricks"></i>
+                        </div>
+                        <span class="font-display font-bold text-xl text-white">SewaAlat <span class="text-k3yellow-400">Sipil</span></span>
+                    </div>
+                    <p class="text-xs text-slate-400 leading-relaxed">
+                        Penyedia sewa alat berat ringan dan peralatan konstruksi teknik sipil. Melayani kebutuhan proyek perumahan, drainase, jalan, dan gedung dengan proses pemesanan cepat.
+                    </p>
+                    <div class="bg-k3black-900 border border-slate-800 p-3.5 rounded-xl text-xs space-y-1">
+                        <p class="text-k3yellow-400 font-bold">Dikembangkan Oleh:</p>
+                        <p class="text-white font-semibold">Nadhifa Vayliza Bilqis Purba</p>
+                        <p class="text-slate-400">NIM: 2511102443188 • S1 Teknik Sipil (R1)</p>
+                    </div>
+                </div>
+
+                <!-- Kolom 2: Navigasi Halaman -->
+                <div>
+                    <h4 class="font-display font-bold text-white text-base mb-4">Navigasi Menu</h4>
+                    <ul class="space-y-2.5 text-sm">
+                        <li><button onclick="navigateTo('home')" class="hover:text-k3yellow-400 transition-colors">Beranda (Home)</button></li>
+                        <li><button onclick="navigateTo('katalog')" class="hover:text-k3yellow-400 transition-colors">Katalog Alat & Tarif Sewa</button></li>
+                        <li><button onclick="navigateTo('artikel')" class="hover:text-k3yellow-400 transition-colors">Daftar Post & Tips Sipil</button></li>
+                        <li><button onclick="navigateTo('profil')" class="hover:text-k3yellow-400 transition-colors">Profil Pemilik / Mahasiswa</button></li>
+                        <li><button onclick="navigateTo('kontak')" class="hover:text-k3yellow-400 transition-colors">Kontak, Syarat & Lokasi Gudang</button></li>
+                    </ul>
+                </div>
+
+                <!-- Kolom 3: Kategori Post -->
+                <div>
+                    <h4 class="font-display font-bold text-white text-base mb-4">Kategori Artikel</h4>
+                    <ul class="space-y-2.5 text-sm">
+                        <li><button onclick="openArticleWithCategory('Alat Berat')" class="hover:text-k3yellow-400 transition-colors">• Alat Berat & Galian</button></li>
+                        <li><button onclick="openArticleWithCategory('Pemadatan & Cor')" class="hover:text-k3yellow-400 transition-colors">• Pemadatan Tanah & Cor</button></li>
+                        <li><button onclick="openArticleWithCategory('Alat Ukur & Survey')" class="hover:text-k3yellow-400 transition-colors">• Alat Ukur & Survey Topografi</button></li>
+                        <li><button onclick="openArticleWithCategory('Tips K3 & Proyek')" class="hover:text-k3yellow-400 transition-colors">• Standar K3 & Manajemen Proyek</button></li>
+                    </ul>
+                </div>
+
+                <!-- Kolom 4: Tag Populer -->
+                <div>
+                    <h4 class="font-display font-bold text-white text-base mb-4">Tag Populer</h4>
+                    <div class="flex flex-wrap gap-2">
+                        <button onclick="openArticleWithTag('#ExcavatorMini')" class="text-xs bg-slate-800 hover:bg-k3yellow-400 hover:text-k3black-900 px-2.5 py-1.5 rounded-lg transition-colors">#ExcavatorMini</button>
+                        <button onclick="openArticleWithTag('#MolenBeton')" class="text-xs bg-slate-800 hover:bg-k3yellow-400 hover:text-k3black-900 px-2.5 py-1.5 rounded-lg transition-colors">#MolenBeton</button>
+                        <button onclick="openArticleWithTag('#StamperKodok')" class="text-xs bg-slate-800 hover:bg-k3yellow-400 hover:text-k3black-900 px-2.5 py-1.5 rounded-lg transition-colors">#StamperKodok</button>
+                        <button onclick="openArticleWithTag('#TotalStation')" class="text-xs bg-slate-800 hover:bg-k3yellow-400 hover:text-k3black-900 px-2.5 py-1.5 rounded-lg transition-colors">#TotalStation</button>
+                        <button onclick="openArticleWithTag('#TeknikSipil')" class="text-xs bg-slate-800 hover:bg-k3yellow-400 hover:text-k3black-900 px-2.5 py-1.5 rounded-lg transition-colors">#TeknikSipil</button>
+                        <button onclick="openArticleWithTag('#K3Konstruksi')" class="text-xs bg-slate-800 hover:bg-k3yellow-400 hover:text-k3black-900 px-2.5 py-1.5 rounded-lg transition-colors">#K3Konstruksi</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pt-6 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-slate-400">
+                <p>&copy; 2026 <strong>SewaAlat Sipil</strong>. Hak Cipta Dilindungi.</p>
+                <p class="text-center sm:text-right">
+                    Nadhifa Vayliza Bilqis Purba | NIM: 2511102443188 | Program Studi S1 Teknik Sipil (R1)
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- =========================================================
+         JAVASCRIPT DATA & INTERAKTIVITAS LENGKAP
+    ========================================================== -->
+    <script>
+        // Nomor WhatsApp Admin Pool SewaAlat Sipil
+        const ADMIN_WA_NUMBER = "6281255884318";
+
+        // Data Katalog Alat Berat & Peralatan Konstruksi (Sesuai Blueprint + Pelengkap)
+        const toolsData = [
+            {
+                id: "excavator-mini",
+                name: "Excavator Mini (PC30 / PC40)",
+                category: "Alat Berat & Galian",
+                dailyPrice: 1800000,
+                monthlyPrice: 42000000,
+                featured: true,
+                badge: "Paling Laris",
+                image: "https://images.unsplash.com/photo-1581094288338-2314dddb7ece?auto=format&fit=crop&w=900&q=80",
+                shortDesc: "Ideal untuk galian saluran drainase, pondasi rumah, perataan lahan sempit, dan pekerjaan tanah perkotaan.",
+                specs: {
+                    "Bobot Operasi": "3.000 - 4.000 kg",
+                    "Kapasitas Bucket": "0.11 m³",
+                    "Kedalaman Gali Maks": "2.80 - 3.10 meter",
+                    "Bahan Bakar": "Solar (Diesel Hemat)"
+                }
+            },
+            {
+                id: "molen-beton",
+                name: "Molen Beton (Concrete Mixer 350L - 500L)",
+                category: "Alat Pengecoran & Pemadatan",
+                dailyPrice: 250000,
+                monthlyPrice: 5500000,
+                featured: true,
+                badge: "Favorit Proyek",
+                image: "https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=900&q=80",
+                shortDesc: "Mesin pengaduk adukan beton homogen untuk pengecoran sloof, kolom, balok, dan plat lantai bangunan.",
+                specs: {
+                    "Kapasitas Drum": "350 Liter - 500 Liter",
+                    "Mesin Penggerak": "Diesel Yanmar / Kubota",
+                    "Kecepatan Putar": "24 - 28 RPM",
+                    "Mobilitas": "Roda Trolley Proyek"
+                }
+            },
+            {
+                id: "stamper-kodok",
+                name: "Stamper Kodok (Plate Compactor)",
+                category: "Alat Pengecoran & Pemadatan",
+                dailyPrice: 200000,
+                monthlyPrice: 4500000,
+                featured: true,
+                badge: "Siap Kirim",
+                image: "https://images.unsplash.com/photo-1590496793929-36417d3113ee?auto=format&fit=crop&w=900&q=80",
+                shortDesc: "Alat pemadat permukaan tanah, pasir urug, sirtu, dan pemasangan paving block agar rata serta tidak amblas.",
+                specs: {
+                    "Gaya Sentrifugal": "15 - 20 kN",
+                    "Kedalaman Pemadatan": "Hingga 30 cm",
+                    "Ukuran Plat": "500 × 450 mm",
+                    "Mesin Penggerak": "Honda GX160 (Bensin)"
+                }
+            },
+            {
+                id: "total-station",
+                name: "Total Station & Theodolite Digital",
+                category: "Alat Ukur & Survey",
+                dailyPrice: 350000,
+                monthlyPrice: 7500000,
+                featured: false,
+                badge: "Terkalibrasi",
+                image: "https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=900&q=80",
+                shortDesc: "Perangkat survey topografi presisi tinggi untuk pengukuran sudut, jarak, elevasi cut & fill, serta staking out bangunan.",
+                specs: {
+                    "Akurasi Sudut": "2 Detik (2\")",
+                    "Jarak Ukur Prisma": "Hingga 3.000 meter",
+                    "Kelengkapan": "Tripod, Prisma & Rambu Ukur",
+                    "Sertifikat": "Kalibrasi Aktif"
+                }
+            },
+            {
+                id: "jack-hammer",
+                name: "Jack Hammer / Mesin Bobok Beton",
+                category: "Alat Pengecoran & Pemadatan",
+                dailyPrice: 175000,
+                monthlyPrice: 3800000,
+                featured: false,
+                badge: "Unit Tersedia",
+                image: "https://images.unsplash.com/photo-1572981779307-38b8cabb2407?auto=format&fit=crop&w=900&q=80",
+                shortDesc: "Mesin penghancur struktur beton lama, pembobokan jalan aspal, dan renovasi pondasi atau dinding cor.",
+                specs: {
+                    "Daya Listrik": "1.500 - 1.750 Watt",
+                    "Energi Pukulan": "45 - 60 Joule",
+                    "Mata Pahat": "Runci (Point) & Pipih (Flat)",
+                    "Berat Unit": "16 kg (Heavy Duty)"
+                }
+            },
+            {
+                id: "concrete-vibrator",
+                name: "Concrete Vibrator (Pemadat Cor)",
+                category: "Alat Pengecoran & Pemadatan",
+                dailyPrice: 150000,
+                monthlyPrice: 3200000,
+                featured: false,
+                badge: "Unit Tersedia",
+                image: "https://images.unsplash.com/photo-1535732759880-bbd5c7265e3f?auto=format&fit=crop&w=900&q=80",
+                shortDesc: "Alat penggetar adukan beton segar di dalam bekisting untuk menghilangkan rongga udara (keropos) pada kolom dan balok.",
+                specs: {
+                    "Panjang Selang": "4 Meter - 6 Meter",
+                    "Diameter Kepala": "38 mm / 45 mm",
+                    "Penggerak": "Mesin Bensin 5.5 HP",
+                    "Frekuensi Getar": "12.000 VPM"
+                }
+            }
+        ];
+
+        // Data Artikel / Daftar Post Lengkap dengan Category dan Tag
+        const postsData = [
+            {
+                id: "post-1",
+                title: "Cara Memilih Kapasitas Excavator Mini yang Tepat untuk Proyek Perumahan & Drainase",
+                category: "Alat Berat",
+                tags: ["#ExcavatorMini", "#TeknikSipil", "#SewaAlat", "#ManajemenProyek"],
+                date: "10 Desember 2026",
+                readTime: "4 Menit Baca",
+                image: "https://images.unsplash.com/photo-1581094288338-2314dddb7ece?auto=format&fit=crop&w=900&q=80",
+                excerpt: "Pemilihan kelas bobot excavator mini (PC30 vs PC40) sangat memengaruhi kecepatan galian dan efisiensi biaya sewa pada area akses jalan perumahan yang terbatas.",
+                content: `
+                    <p>Dalam proyek konstruksi perumahan maupun pekerjaan saluran drainase lingkungan, penggunaan excavator standar (kelas 20 ton) sering kali tidak memungkinkan karena keterbatasan lebar jalan akses dan ruang manuver swing.</p>
+                    <h4 class="font-bold text-k3black-900 text-lg mt-4">1. Memahami Kelas Bobot PC30 dan PC40</h4>
+                    <p>Excavator mini dengan bobot operasi 3 hingga 4 ton memiliki lebar track sekitar 1,5 hingga 1,7 meter. Dimensi ini memungkinkannya masuk ke gang atau kavling perumahan tanpa merusak struktur jalan eksisting.</p>
+                    <h4 class="font-bold text-k3black-900 text-lg mt-4">2. Perhitungan Volume Galian Tanah</h4>
+                    <p>Dengan kapasitas bucket 0,11 m³, satu unit excavator mini mampu menggali rata-rata 18 hingga 25 m³ tanah per jam tergantung jenis tanah (lempung, pasir, atau tanah keras). Kontraktor dapat menyesuaikan durasi sewa harian atau bulanan berdasarkan total volume galian pada RAB.</p>
+                    <h4 class="font-bold text-k3black-900 text-lg mt-4">3. Keamanan Utilitas Bawah Tanah</h4>
+                    <p>Pastikan sebelum penggalian dimulai, mandor lapangan telah memetakan jalur pipa PDAM dan kabel bawah tanah untuk menghindari kerusakan selama proses penggalian.</p>
+                `
+            },
+            {
+                id: "post-2",
+                title: "Panduan Perawatan Harian Molen Beton (Concrete Mixer) Agar Tidak Macet Saat Pengecoran",
+                category: "Pemadatan & Cor",
+                tags: ["#MolenBeton", "#Pengecoran", "#TeknikSipil", "#SewaAlat"],
+                date: "06 Desember 2026",
+                readTime: "5 Menit Baca",
+                image: "https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=900&q=80",
+                excerpt: "Pengecoran struktur beton tidak boleh terhenti di tengah jalan akibat mesin molen macet. Simak langkah pembersihan drum dan pengecekan mesin diesel sebelum dan sesudah kerja.",
+                content: `
+                    <p>Kualitas mutu beton (K-175 hingga K-250) yang diaduk di lapangan sangat bergantung pada konsistensi putaran drum molen beton. Jika mesin berhenti mendadak saat adukan masih di dalam drum, beton dapat mengeras dan merusak sudu pengaduk.</p>
+                    <h4 class="font-bold text-k3black-900 text-lg mt-4">1. Pembersihan Drum Segera Setelah Pengecoran</h4>
+                    <p>Segera setelah adukan terakhir dituang, masukkan air bersih beserta beberapa batu kerikil kasar ke dalam drum, lalu putar selama 3–5 menit untuk merontokkan sisa semen yang menempel pada dinding drum.</p>
+                    <h4 class="font-bold text-k3black-900 text-lg mt-4">2. Pengecekan Oli Mesin & V-Belt</h4>
+                    <p>Setiap pagi sebelum menyalakan mesin diesel, periksa level oli mesin, air radiator, dan ketegangan sabuk V-belt agar transmisi putaran drum tetap stabil saat beban penuh 350–500 liter.</p>
+                `
+            },
+            {
+                id: "post-3",
+                title: "Perbedaan Fungsi Stamper Kodok dan Stamper Kuda dalam Pemadatan Lapisan Tanah",
+                category: "Pemadatan & Cor",
+                tags: ["#StamperKodok", "#TeknikSipil", "#ManajemenProyek"],
+                date: "02 Desember 2026",
+                readTime: "4 Menit Baca",
+                image: "https://images.unsplash.com/photo-1590496793929-36417d3113ee?auto=format&fit=crop&w=900&q=80",
+                excerpt: "Jangan sampai salah memilih alat pemadat! Ketahui kapan proyek Anda membutuhkan Stamper Kodok (Plate Compactor) dan kapan harus menggunakan Tamping Rammer.",
+                content: `
+                    <p>Kepadatan tanah dasar (subgrade) adalah kunci utama mencegah penurunan lantai bangunan maupun amblasnya jalan paving. Di lapangan teknik sipil, terdapat dua jenis alat pemadat ringan yang paling umum digunakan.</p>
+                    <h4 class="font-bold text-k3black-900 text-lg mt-4">1. Stamper Kodok (Plate Compactor)</h4>
+                    <p>Menggunakan plat datar lebar yang bergetar dengan frekuensi tinggi. Alat ini sangat optimal untuk memadatkan material berbutir (granular) seperti pasir urug, sirtu, agregat batu pecah, serta meratakan permukaan paving block.</p>
+                    <h4 class="font-bold text-k3black-900 text-lg mt-4">2. Stamper Kuda (Tamping Rammer)</h4>
+                    <p>Memiliki kaki pemadat yang lebih kecil dengan gaya tumbukan vertikal yang dalam. Cocok digunakan untuk tanah kohesif (tanah liat/lempung) pada parit galian pondasi atau saluran pipa yang sempit.</p>
+                `
+            },
+            {
+                id: "post-4",
+                title: "Tips Kalibrasi dan Penggunaan Total Station untuk Pengukuran Topografi Lahan",
+                category: "Alat Ukur & Survey",
+                tags: ["#TotalStation", "#TeknikSipil", "#SewaAlat"],
+                date: "27 November 2026",
+                readTime: "6 Menit Baca",
+                image: "https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=900&q=80",
+                excerpt: "Akurasi titik koordinat as bangunan (stake out) menentukan ketepatan struktur konstruksi. Pelajari prosedur centering dan leveling Total Station yang benar di lapangan.",
+                content: `
+                    <p>Total Station merupakan kombinasi teodolit elektronik dan pengukur jarak elektronik (EDM) yang memudahkan surveyor teknik sipil dalam memetakan kontur tanah maupun menentukan titik pancang dan kolom.</p>
+                    <h4 class="font-bold text-k3black-900 text-lg mt-4">1. Stabilitas Tripod di Atas Patok BM</h4>
+                    <p>Pastikan kaki tripod menancap kuat pada tanah keras agar tidak bergeser saat alat diputar 360 derajat. Gunakan optical plummet atau laser plummet untuk memastikan sumbu vertikal alat tepat berada di atas titik Benchmark (BM).</p>
+                    <h4 class="font-bold text-k3black-900 text-lg mt-4">2. Pengecekan Nivo Kotak dan Nivo Tabung</h4>
+                    <p>Lakukan penyetelan sekrup kaki kiap hingga gelembung nivo berada tepat di tengah pada semua arah putaran sebelum memulai pembacaan sudut horizontal dan vertikal.</p>
+                `
+            },
+            {
+                id: "post-5",
+                title: "Standar Keselamatan Kerja (K3) Pengoperasian Alat Berat di Area Konstruksi Sempit",
+                category: "Tips K3 & Proyek",
+                tags: ["#K3Konstruksi", "#ExcavatorMini", "#TeknikSipil", "#ManajemenProyek"],
+                date: "20 November 2026",
+                readTime: "5 Menit Baca",
+                image: "https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=900&q=80",
+                excerpt: "Penerapan prosedur K3 bukan sekadar formalitas, melainkan perlindungan utama pekerja proyek dari risiko kecelakaan akibat blind spot alat berat.",
+                content: `
+                    <p>Kecelakaan kerja di sekitar alat berat sering kali terjadi akibat pekerja berada di dalam radius putar (swing radius) tanpa disadari oleh operator. Penerapan rambu K3 dan koordinasi yang ketat wajib dilakukan setiap hari.</p>
+                    <h4 class="font-bold text-k3black-900 text-lg mt-4">1. Alat Pelindung Diri (APD) Wajib</h4>
+                    <p>Seluruh pekerja lapangan wajib mengenakan helm proyek berstandar SNI, rompi reflektor visibilitas tinggi (kuning/oranye), serta sepatu keselamatan (safety shoes) berujung baja.</p>
+                    <h4 class="font-bold text-k3black-900 text-lg mt-4">2. Penunjukan Signalman / Pemandu Alat</h4>
+                    <p>Saat excavator mini atau truk pengangkut material bermanuver di area sempit, wajib ada satu petugas pemandu (signalman) yang berkomunikasi langsung dengan operator menggunakan isyarat tangan standar K3.</p>
+                `
+            }
+        ];
+
+        // State Filter Aktif untuk Artikel/Post
+        let currentPostCategory = "Semua";
+        let currentPostTag = "";
+        let currentPostSearch = "";
+
+        // State Filter Aktif untuk Katalog Alat
+        let currentToolCategory = "Semua";
+        let currentToolSearch = "";
+
+        // Format Rupiah Indonesia
+        function formatRupiah(angka) {
+            return new Intl.NumberFormat('id-ID', {
+                style: 'currency',
+                currency: 'IDR',
+                minimumFractionDigits: 0
+            }).format(angka);
+        }
+
+        // Navigasi Multi-Halaman SPA
+        function navigateTo(pageId) {
+            const sections = document.querySelectorAll('.page-section');
+            sections.forEach(sec => sec.classList.add('hidden'));
+
+            const target = document.getElementById(`page-${pageId}`);
+            if (target) {
+                target.classList.remove('hidden');
+            }
+
+            // Update tombol navigasi aktif Desktop
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                if (btn.getAttribute('data-nav') === pageId) {
+                    btn.classList.remove('text-slate-200', 'hover:bg-slate-800', 'hover:text-k3yellow-400');
+                    btn.classList.add('bg-k3yellow-400', 'text-k3black-900');
+                } else {
+                    btn.classList.add('text-slate-200', 'hover:bg-slate-800', 'hover:text-k3yellow-400');
+                    btn.classList.remove('bg-k3yellow-400', 'text-k3black-900');
+                }
+            });
+
+            // Update tombol navigasi aktif Mobile
+            document.querySelectorAll('.nav-btn-mobile').forEach(btn => {
+                if (btn.getAttribute('data-nav') === pageId) {
+                    btn.classList.remove('text-slate-200', 'hover:bg-slate-800');
+                    btn.classList.add('bg-k3yellow-400', 'text-k3black-900');
+                } else {
+                    btn.classList.add('text-slate-200', 'hover:bg-slate-800');
+                    btn.classList.remove('bg-k3yellow-400', 'text-k3black-900');
+                }
+            });
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        // Fungsi Membuka WhatsApp dengan Pesan Otomatis
+        function openWhatsAppOrder(message) {
+            const encodedMsg = encodeURIComponent(message);
+            const waUrl = `https://wa.me/${ADMIN_WA_NUMBER}?text=${encodedMsg}`;
+            showToast("Mengarahkan ke WhatsApp...", "Menyiapkan format chat pemesanan cepat untuk admin SewaAlat Sipil.");
+            window.open(waUrl, '_blank', 'noopener');
+        }
+
+        // Notifikasi Toast
+        function showToast(title, message) {
+            const toast = document.getElementById('toast-notification');
+            document.getElementById('toast-title').textContent = title;
+            document.getElementById('toast-message').textContent = message;
+            toast.classList.remove('hidden');
+            setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 4000);
+        }
+
+        // Render Kartu Alat (Dipakai di Home & Katalog)
+        function createToolCardHTML(tool) {
+            const fallbackImg = `https://placehold.co/800x500/111827/FACC15?text=${encodeURIComponent(tool.name)}`;
+            const waText = `Halo SewaAlat Sipil, saya ingin menyewa unit *${tool.name}* (Tarif Harian: ${formatRupiah(tool.dailyPrice)} / Bulanan: ${formatRupiah(tool.monthlyPrice)}). Mohon info ketersediaannya.`;
+
+            return `
+                <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-xl hover:border-k3yellow-400 transition-all flex flex-col justify-between group">
+                    <div>
+                        <div class="relative h-52 bg-k3black-900 overflow-hidden">
+                            <img src="${tool.image}" alt="${tool.name}" onerror="this.onerror=null;this.src='${fallbackImg}';" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <span class="absolute top-3 left-3 bg-k3black-900/90 text-k3yellow-400 text-[11px] font-bold px-3 py-1 rounded-full border border-k3yellow-400/30">
+                                ${tool.category}
+                            </span>
+                            <span class="absolute top-3 right-3 bg-k3yellow-400 text-k3black-900 text-[11px] font-extrabold px-2.5 py-1 rounded-full shadow">
+                                ${tool.badge}
+                            </span>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="font-display font-bold text-lg text-k3black-900 group-hover:text-k3yellow-600 transition-colors">${tool.name}</h3>
+                            <p class="text-slate-600 text-xs sm:text-sm mt-2 line-clamp-2 leading-relaxed">${tool.shortDesc}</p>
+                            
+                            <!-- Box Harga Harian & Bulanan -->
+                            <div class="mt-4 pt-4 border-t border-slate-100 grid grid-cols-2 gap-2 bg-slate-50 p-3 rounded-xl">
+                                <div>
+                                    <span class="block text-[11px] text-slate-500 font-medium">Sewa Harian</span>
+                                    <span class="font-display font-extrabold text-sm sm:text-base text-k3black-900">${formatRupiah(tool.dailyPrice)}</span>
+                                </div>
+                                <div class="border-l border-slate-200 pl-3">
+                                    <span class="block text-[11px] text-slate-500 font-medium">Sewa Bulanan</span>
+                                    <span class="font-display font-extrabold text-sm sm:text-base text-k3yellow-600">${formatRupiah(tool.monthlyPrice)}</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="px-6 pb-6 flex gap-2.5">
+                        <button onclick="openToolModal('${tool.id}')" class="px-3.5 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-k3black-900 font-bold text-xs transition-colors flex items-center justify-center gap-1.5" title="Lihat Spesifikasi">
+                            <i class="fa-solid fa-circle-info"></i>
+                            <span>Spek</span>
+                        </button>
+                        <button onclick="openWhatsAppOrder('${waText.replace(/'/g, "\\'")}')" class="flex-1 py-3 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-xs sm:text-sm transition-colors flex items-center justify-center gap-2 shadow-sm">
+                            <i class="fa-brands fa-whatsapp text-base"></i>
+                            <span>Sewa via WhatsApp</span>
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Render Katalog Alat & Home Featured
+        function renderTools() {
+            // Render 3 Alat Terfavorit di Beranda
+            const featuredContainer = document.getElementById('home-featured-tools');
+            if (featuredContainer) {
+                const featuredTools = toolsData.filter(t => t.featured).slice(0, 3);
+                featuredContainer.innerHTML = featuredTools.map(createToolCardHTML).join('');
+            }
+
+            // Render Katalog Lengkap sesuai filter
+            const katalogGrid = document.getElementById('katalog-grid');
+            if (katalogGrid) {
+                const filtered = toolsData.filter(tool => {
+                    const matchCat = currentToolCategory === "Semua" || tool.category === currentToolCategory;
+                    const matchSearch = tool.name.toLowerCase().includes(currentToolSearch.toLowerCase()) ||
+                                        tool.shortDesc.toLowerCase().includes(currentToolSearch.toLowerCase());
+                    return matchCat && matchSearch;
+                });
+
+                if (filtered.length === 0) {
+                    katalogGrid.innerHTML = `
+                        <div class="col-span-full bg-white rounded-2xl p-10 text-center border border-slate-200">
+                            <i class="fa-solid fa-magnifying-glass text-3xl text-slate-300 mb-3"></i>
+                            <h3 class="font-bold text-lg text-k3black-900">Unit alat tidak ditemukan</h3>
+                            <p class="text-sm text-slate-500 mt-1">Coba gunakan kata kunci pencarian lain atau pilih kategori "Semua Unit".</p>
+                        </div>
+                    `;
+                } else {
+                    katalogGrid.innerHTML = filtered.map(createToolCardHTML).join('');
+                }
+            }
+        }
+
+        function filterTools(category) {
+            currentToolCategory = category;
+            document.querySelectorAll('.tool-cat-btn').forEach(btn => {
+                if (btn.getAttribute('data-tool-cat') === category) {
+                    btn.classList.remove('bg-slate-100', 'text-slate-700');
+                    btn.classList.add('bg-k3black-900', 'text-k3yellow-400');
+                } else {
+                    btn.classList.add('bg-slate-100', 'text-slate-700');
+                    btn.classList.remove('bg-k3black-900', 'text-k3yellow-400');
+                }
+            });
+            renderTools();
+        }
+
+        function searchTools() {
+            currentToolSearch = document.getElementById('tool-search-input').value;
+            renderTools();
+        }
+
+        // Modal Spesifikasi Alat
+        function openToolModal(toolId) {
+            const tool = toolsData.find(t => t.id === toolId);
+            if (!tool) return;
+
+            const fallbackImg = `https://placehold.co/800x500/111827/FACC15?text=${encodeURIComponent(tool.name)}`;
+            const imgEl = document.getElementById('modal-tool-img');
+            imgEl.src = tool.image;
+            imgEl.onerror = function() { this.src = fallbackImg; };
+
+            document.getElementById('modal-tool-cat').textContent = tool.category;
+            document.getElementById('modal-tool-name').textContent = tool.name;
+            document.getElementById('modal-tool-desc').textContent = tool.shortDesc;
+            document.getElementById('modal-tool-price').innerHTML = `${formatRupiah(tool.dailyPrice)} <span class="text-xs font-normal text-slate-500">/hari</span> &bull; <span class="text-k3yellow-600">${formatRupiah(tool.monthlyPrice)}</span> <span class="text-xs font-normal text-slate-500">/bulan</span>`;
+
+            const specsContainer = document.getElementById('modal-tool-specs');
+            specsContainer.innerHTML = Object.entries(tool.specs).map(([key, val]) => `
+                <div class="bg-white p-2.5 rounded-xl border border-slate-200">
+                    <span class="block text-[11px] text-slate-400">${key}</span>
+                    <span class="font-bold text-k3black-900 text-xs sm:text-sm">${val}</span>
+                </div>
+            `).join('');
+
+            const waText = `Halo SewaAlat Sipil, saya ingin memesan unit *${tool.name}*. Mohon info jadwal pengiriman.`;
+            document.getElementById('modal-tool-wa-btn').onclick = () => openWhatsAppOrder(waText);
+
+            document.getElementById('tool-detail-modal').classList.remove('hidden');
+        }
+
+        function closeToolModal() {
+            document.getElementById('tool-detail-modal').classList.add('hidden');
+        }
+
+        // =========================================================
+        // LOGIKA ARTIKEL / DAFTAR POST, CATEGORY & TAG
+        // =========================================================
+        function renderPostsSystem() {
+            // 1. Render 3 Artikel Terbaru di Beranda
+            const homePostsEl = document.getElementById('home-latest-posts');
+            if (homePostsEl) {
+                homePostsEl.innerHTML = postsData.slice(0, 3).map(post => {
+                    const fallbackImg = `https://placehold.co/800x450/111827/FACC15?text=${encodeURIComponent(post.category)}`;
+                    return `
+                        <article class="bg-slate-50 rounded-2xl border border-slate-200 overflow-hidden hover:border-k3yellow-400 hover:shadow-lg transition-all flex flex-col justify-between">
+                            <div>
+                                <div class="relative h-44 bg-k3black-900">
+                                    <img src="${post.image}" alt="${post.title}" onerror="this.onerror=null;this.src='${fallbackImg}';" class="w-full h-full object-cover">
+                                    <button onclick="openArticleWithCategory('${post.category}')" class="absolute top-3 left-3 bg-k3yellow-400 text-k3black-900 text-[11px] font-extrabold px-3 py-1 rounded-full shadow hover:bg-k3yellow-500">
+                                        ${post.category}
+                                    </button>
+                                </div>
+                                <div class="p-5">
+                                    <div class="text-[11px] text-slate-500 mb-2 flex items-center gap-3">
+                                        <span><i class="fa-regular fa-calendar mr-1"></i>${post.date}</span>
+                                        <span><i class="fa-regular fa-clock mr-1"></i>${post.readTime}</span>
+                                    </div>
+                                    <h3 onclick="openPostModal('${post.id}')" class="font-display font-bold text-base sm:text-lg text-k3black-900 hover:text-k3yellow-600 cursor-pointer line-clamp-2 leading-snug">
+                                        ${post.title}
+                                    </h3>
+                                    <p class="text-xs sm:text-sm text-slate-600 mt-2 line-clamp-2">${post.excerpt}</p>
+                                </div>
+                            </div>
+                            <div class="px-5 pb-5">
+                                <button onclick="openPostModal('${post.id}')" class="text-xs font-bold text-k3black-900 hover:text-k3yellow-600 inline-flex items-center gap-1.5">
+                                    <span>Baca Selengkapnya</span>
+                                    <i class="fa-solid fa-arrow-right"></i>
+                                </button>
+                            </div>
+                        </article>
+                    `;
+                }).join('');
+            }
+
+            // 2. Render Daftar Post Utama pada Halaman Artikel
+            const postsContainer = document.getElementById('posts-list-container');
+            if (postsContainer) {
+                const filteredPosts = postsData.filter(post => {
+                    const matchCat = currentPostCategory === "Semua" || post.category === currentPostCategory;
+                    const matchTag = !currentPostTag || post.tags.includes(currentPostTag);
+                    const matchSearch = !currentPostSearch ||
+                        post.title.toLowerCase().includes(currentPostSearch.toLowerCase()) ||
+                        post.excerpt.toLowerCase().includes(currentPostSearch.toLowerCase());
+                    return matchCat && matchTag && matchSearch;
+                });
+
+                // Update bar indikator filter aktif
+                const filterBar = document.getElementById('active-post-filter-bar');
+                const filterText = document.getElementById('active-post-filter-text');
+                if (currentPostCategory !== "Semua" || currentPostTag !== "" || currentPostSearch !== "") {
+                    filterBar.classList.remove('hidden');
+                    let parts = [];
+                    if (currentPostCategory !== "Semua") parts.push(`Kategori: "${currentPostCategory}"`);
+                    if (currentPostTag) parts.push(`Tag: "${currentPostTag}"`);
+                    if (currentPostSearch) parts.push(`Pencarian: "${currentPostSearch}"`);
+                    filterText.textContent = `Menampilkan ${filteredPosts.length} post berdasarkan ${parts.join(' • ')}`;
+                } else {
+                    filterBar.classList.add('hidden');
+                }
+
+                if (filteredPosts.length === 0) {
+                    postsContainer.innerHTML = `
+                        <div class="bg-white rounded-2xl p-10 text-center border border-slate-200">
+                            <i class="fa-regular fa-folder-open text-4xl text-slate-300 mb-3"></i>
+                            <h3 class="font-bold text-lg text-k3black-900">Tidak ada post yang sesuai filter</h3>
+                            <p class="text-sm text-slate-500 mt-1 mb-4">Silakan reset filter kategori atau tag untuk melihat seluruh daftar artikel.</p>
+                            <button onclick="resetPostFilters()" class="bg-k3yellow-400 text-k3black-900 font-bold text-xs px-4 py-2.5 rounded-xl">Tampilkan Semua Post</button>
+                        </div>
+                    `;
+                } else {
+                    postsContainer.innerHTML = filteredPosts.map(post => {
+                        const fallbackImg = `https://placehold.co/800x500/111827/FACC15?text=${encodeURIComponent(post.category)}`;
+                        const tagsHTML = post.tags.map(tag => `
+                            <button onclick="filterPostsByTag('${tag}')" class="text-[11px] font-semibold bg-slate-100 hover:bg-k3yellow-400 text-slate-700 hover:text-k3black-900 px-2.5 py-1 rounded-lg transition-colors">
+                                ${tag}
+                            </button>
+                        `).join('');
+
+                        return `
+                            <article class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-md transition-all flex flex-col sm:flex-row">
+                                <div class="sm:w-64 h-52 sm:h-auto bg-k3black-900 shrink-0 relative">
+                                    <img src="${post.image}" alt="${post.title}" onerror="this.onerror=null;this.src='${fallbackImg}';" class="w-full h-full object-cover">
+                                    <button onclick="filterPostsByCategory('${post.category}')" class="absolute top-3 left-3 bg-k3black-900/90 text-k3yellow-400 text-[11px] font-bold px-3 py-1 rounded-full">
+                                        ${post.category}
+                                    </button>
+                                </div>
+                                <div class="p-6 flex flex-col justify-between flex-grow">
+                                    <div>
+                                        <div class="flex flex-wrap items-center gap-3 text-xs text-slate-500 mb-2">
+                                            <span><i class="fa-regular fa-calendar text-k3yellow-600 mr-1"></i>${post.date}</span>
+                                            <span>&bull;</span>
+                                            <span><i class="fa-solid fa-user text-k3yellow-600 mr-1"></i>Nadhifa Vayliza B.P.</span>
+                                            <span>&bull;</span>
+                                            <span>${post.readTime}</span>
+                                        </div>
+                                        <h2 onclick="openPostModal('${post.id}')" class="font-display font-bold text-xl text-k3black-900 hover:text-k3yellow-600 cursor-pointer transition-colors leading-snug">
+                                            ${post.title}
+                                        </h2>
+                                        <p class="text-slate-600 text-sm mt-2.5 leading-relaxed">
+                                            ${post.excerpt}
+                                        </p>
+                                    </div>
+                                    <div class="mt-5 pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+                                        <div class="flex flex-wrap gap-1.5">
+                                            ${tagsHTML}
+                                        </div>
+                                        <button onclick="openPostModal('${post.id}')" class="bg-k3black-900 hover:bg-k3yellow-400 text-white hover:text-k3black-900 font-bold text-xs px-4 py-2 rounded-xl transition-colors shrink-0">
+                                            Baca Post <i class="fa-solid fa-arrow-right ml-1"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </article>
+                        `;
+                    }).join('');
+                }
+            }
+
+            // 3. Render Sidebar Categories dengan Jumlah Post
+            const catWidget = document.getElementById('post-categories-widget');
+            if (catWidget) {
+                const categoryCounts = { "Semua": postsData.length };
+                postsData.forEach(p => {
+                    categoryCounts[p.category] = (categoryCounts[p.category] || 0) + 1;
+                });
+
+                catWidget.innerHTML = Object.entries(categoryCounts).map(([cat, count]) => {
+                    const isActive = currentPostCategory === cat;
+                    return `
+                        <li>
+                            <button onclick="filterPostsByCategory('${cat}')" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-semibold transition-colors ${isActive ? 'bg-k3yellow-400 text-k3black-900 font-bold' : 'bg-slate-50 text-slate-700 hover:bg-slate-100'}">
+                                <span><i class="fa-solid fa-folder text-xs mr-2 ${isActive ? 'text-k3black-900' : 'text-k3yellow-500'}"></i>${cat}</span>
+                                <span class="text-xs px-2 py-0.5 rounded-full ${isActive ? 'bg-k3black-900 text-white' : 'bg-slate-200 text-slate-700'}">${count}</span>
+                            </button>
+                        </li>
+                    `;
+                }).join('');
+            }
+
+            // 4. Render Sidebar Tags Cloud
+            const tagsWidget = document.getElementById('post-tags-widget');
+            if (tagsWidget) {
+                const allTags = [...new Set(postsData.flatMap(p => p.tags))];
+                tagsWidget.innerHTML = allTags.map(tag => {
+                    const isActive = currentPostTag === tag;
+                    return `
+                        <button onclick="filterPostsByTag('${tag}')" class="text-xs font-bold px-3 py-1.5 rounded-xl border transition-all ${isActive ? 'bg-k3black-900 text-k3yellow-400 border-k3black-900' : 'bg-slate-50 text-slate-700 border-slate-200 hover:border-k3yellow-400'}">
+                            ${tag}
+                        </button>
+                    `;
+                }).join('');
+            }
+        }
+
+        function filterPostsByCategory(category) {
+            currentPostCategory = category;
+            renderPostsSystem();
+        }
+
+        function filterPostsByTag(tag) {
+            currentPostTag = (currentPostTag === tag) ? "" : tag;
+            renderPostsSystem();
+        }
+
+        function searchPosts() {
+            currentPostSearch = document.getElementById('post-search-input').value;
+            renderPostsSystem();
+        }
+
+        function resetPostFilters() {
+            currentPostCategory = "Semua";
+            currentPostTag = "";
+            currentPostSearch = "";
+            const searchInput = document.getElementById('post-search-input');
+            if (searchInput) searchInput.value = "";
+            renderPostsSystem();
+        }
+
+        function openArticleWithCategory(category) {
+            navigateTo('artikel');
+            currentPostTag = "";
+            filterPostsByCategory(category);
+        }
+
+        function openArticleWithTag(tag) {
+            navigateTo('artikel');
+            currentPostCategory = "Semua";
+            currentPostTag = tag;
+            renderPostsSystem();
+        }
+
+        // Modal Pembaca Artikel Detail
+        function openPostModal(postId) {
+            const post = postsData.find(p => p.id === postId);
+            if (!post) return;
+
+            const fallbackImg = `https://placehold.co/800x450/111827/FACC15?text=${encodeURIComponent(post.category)}`;
+            document.getElementById('reader-post-cat').textContent = `Kategori: ${post.category}`;
+            document.getElementById('reader-post-title').textContent = post.title;
+            document.getElementById('reader-post-date').innerHTML = `<i class="fa-regular fa-calendar mr-1"></i> ${post.date}`;
+            document.getElementById('reader-post-readtime').innerHTML = `<i class="fa-regular fa-clock mr-1"></i> ${post.readTime}`;
+            
+            const imgEl = document.getElementById('reader-post-img');
+            imgEl.src = post.image;
+            imgEl.onerror = function() { this.src = fallbackImg; };
+
+            document.getElementById('reader-post-content').innerHTML = post.content;
+
+            document.getElementById('reader-post-tags').innerHTML = post.tags.map(tag => `
+                <button onclick="closePostModal(); openArticleWithTag('${tag}');" class="text-xs font-bold bg-slate-100 hover:bg-k3yellow-400 text-k3black-900 px-3 py-1.5 rounded-lg transition-colors">
+                    ${tag}
+                </button>
+            `).join('');
+
+            document.getElementById('post-reader-modal').classList.remove('hidden');
+        }
+
+        function closePostModal() {
+            document.getElementById('post-reader-modal').classList.add('hidden');
+        }
+
+        // =========================================================
+        // KALKULATOR SEWA & FORM PEMESANAN WHATSAPP (HALAMAN KONTAK)
+        // =========================================================
+        function initCalculatorSelect() {
+            const selectEl = document.getElementById('order-tool');
+            if (!selectEl) return;
+            selectEl.innerHTML = toolsData.map(tool => `
+                <option value="${tool.id}">${tool.name} — (${formatRupiah(tool.dailyPrice)}/hari)</option>
+            `).join('');
+            calculateRentalEstimate();
+        }
+
+        function calculateRentalEstimate() {
+            const toolId = document.getElementById('order-tool').value;
+            const periodType = document.getElementById('order-period-type').value;
+            const duration = Math.max(1, parseInt(document.getElementById('order-duration').value) || 1);
+            const qty = Math.max(1, parseInt(document.getElementById('order-qty').value) || 1);
+
+            const tool = toolsData.find(t => t.id === toolId) || toolsData[0];
+            const unitRate = (periodType === 'monthly') ? tool.monthlyPrice : tool.dailyPrice;
+            const periodLabel = (periodType === 'monthly') ? 'Bulan' : 'Hari';
+            const totalEstimate = unitRate * duration * qty;
+
+            document.getElementById('estimate-total-price').textContent = formatRupiah(totalEstimate);
+            document.getElementById('estimate-breakdown').textContent = `${qty} Unit × ${duration} ${periodLabel} @ ${formatRupiah(unitRate)} (Belum termasuk ongkir mobilisasi)`;
+        }
+
+        function submitWhatsAppCalculator(event) {
+            event.preventDefault();
+            const name = document.getElementById('order-name').value.trim();
+            const location = document.getElementById('order-location').value.trim();
+            const toolId = document.getElementById('order-tool').value;
+            const periodType = document.getElementById('order-period-type').value;
+            const duration = Math.max(1, parseInt(document.getElementById('order-duration').value) || 1);
+            const qty = Math.max(1, parseInt(document.getElementById('order-qty').value) || 1);
+
+            const tool = toolsData.find(t => t.id === toolId) || toolsData[0];
+            const unitRate = (periodType === 'monthly') ? tool.monthlyPrice : tool.dailyPrice;
+            const periodLabel = (periodType === 'monthly') ? 'Bulan' : 'Hari';
+            const totalEstimate = unitRate * duration * qty;
+
+            const waMessage = 
+`Halo Admin *SewaAlat Sipil*, saya ingin mengajukan pemesanan sewa alat:
+
+• *Nama Penyewa:* ${name}
+• *Lokasi Proyek:* ${location}
+• *Unit Alat:* ${tool.name}
+• *Jumlah & Durasi:* ${qty} Unit × ${duration} ${periodLabel}
+• *Estimasi Biaya Sewa:* ${formatRupiah(totalEstimate)}
+
+Mohon konfirmasi ketersediaan unit dan biaya mobilisasi ke lokasi proyek kami. Terima kasih.`;
+
+            openWhatsAppOrder(waMessage);
+        }
+
+        // Menutup modal ketika menekan tombol Escape
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeToolModal();
+                closePostModal();
+            }
+        });
+
+        // Inisialisasi Awal Saat Halaman Dimuat
+        window.addEventListener('DOMContentLoaded', () => {
+            renderTools();
+            renderPostsSystem();
+            initCalculatorSelect();
+        });
+    </script>
+</body>
+</html>
